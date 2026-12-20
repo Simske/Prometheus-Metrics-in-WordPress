@@ -28,8 +28,10 @@ To add a new target:
       - targets: ["domain.tld"]
     scrape_interval: "5m"
     metrics_path: "/wp-json/metrics"
+    authorization:
+      type: Bearer
+      credentials: 'fg98dfgkj'
     params:
-      prometheus: ['fg98dfgkj']
       users: ['yes']
       posts: ['yes']
       pages: ['yes']
@@ -42,6 +44,11 @@ To add a new target:
       pending_updates: ['yes']
     scheme: "https"
 ```
+
+The key can be sent as `Authorization: Bearer <key>` header (as above) or as `prometheus` URL parameter
+(`params: { prometheus: ['fg98dfgkj'] }`). Prefer the header: URLs end up in access logs and the Prometheus UI.
+If your server runs PHP as CGI/FastCGI and drops the header, make sure the `.htaccess` passes it on
+(WordPress' default rules contain `RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]`).
 
 ### WordPress customization
 
@@ -76,6 +83,7 @@ See the included page at `Tools` -> `Site Health` -> `Prometheus` with specific 
     * Pending update metrics report `-1` instead of `0` (and a PHP warning) if the update status is unknown
     * `wp_pending_updates_translations` counts core and theme translations too
     * `wp_pending_updates_plugins` reads the update transient directly, no `wp-admin/includes/plugin.php` needed
+* The key can be sent as `Authorization: Bearer <key>` header instead of the `prometheus` URL parameter
 * Fixed PHP 8.1+ deprecations (`FILTER_SANITIZE_STRING`, `md5(null)`)
 
 ### 3.1.x ###

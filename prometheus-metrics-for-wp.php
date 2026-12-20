@@ -80,13 +80,28 @@ function prometheus_is_access_allowed(bool $default, WP_REST_Request $request): 
         return true;
     }
 
-    $prometheusKey = filter_input(INPUT_GET, 'prometheus', FILTER_DEFAULT);
+    // Preferably from an "Authorization: Bearer <key>" header, which does not end up in logs or URLs.
+    // Apache with mod_php leaves the header out of $_SERVER (WP_REST_Request), but getallheaders() has it.
+    $authorization = (string)$request->get_header('authorization');
+    if ($authorization === '' && function_exists('getallheaders')) {
+        $authorization = (string)(array_change_key_case(getallheaders())['authorization'] ?? '');
+    }
 
-    if (defined('PROMETHEUS_KEY') && $prometheusKey === PROMETHEUS_KEY) {
+    if (preg_match('/^Bearer\s+(\S+)$/i', trim($authorization), $matches)) {
+        $prometheusKey = $matches[1];
+    } else {
+        $prometheusKey = (string)filter_input(INPUT_GET, 'prometheus', FILTER_DEFAULT);
+    }
+
+    if ($prometheusKey === '') {
+        return false;
+    }
+
+    if (defined('PROMETHEUS_KEY') && hash_equals((string)PROMETHEUS_KEY, $prometheusKey)) {
         return true;
     }
 
-    if (in_array(md5((string)$prometheusKey), get_option('prometheus-metrics-for-wp-keys', []))) {
+    if (in_array(md5($prometheusKey), get_option('prometheus-metrics-for-wp-keys', []))) {
         return true;
     }
 
