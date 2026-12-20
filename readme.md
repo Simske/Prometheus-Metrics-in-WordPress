@@ -4,7 +4,8 @@
 
 A WordPress plugin, based on [https://github.com/CodeAtCode/WPDB-Status](https://github.com/CodeAtCode/WPDB-Status).
 
-Grafana dashboard avalaible on [official website](https://grafana.com/grafana/dashboards/11178).
+Grafana dashboard avalaible on [official website](https://grafana.com/grafana/dashboards/11178), the `wp_info` data JSON for Grafana it's
+available [here](https://github.com/CodeAtCode/Prometheus-Metrics-in-WordPress/pull/16#issuecomment-1464940620).
 
 ![](https://grafana.com/api/dashboards/11178/images/7117/image)
 
@@ -15,9 +16,7 @@ Grafana dashboard avalaible on [official website](https://grafana.com/grafana/da
 
 ## Settings
 
-In wp-config.php you need to settings that constant that will be used to expose those metrics in the url.
-
-`define( 'PROMETHEUS_KEY', 'fg98dfgkj' );`
+The plugin has a settings panel where you can configure what you need include the key.
 
 ## Prometheus
 
@@ -59,6 +58,27 @@ This plugin includes a hook to append new metrics: `prometheus_custom_metrics`
 See the included page at `Tools` -> `Site Health` -> `Prometheus` with specific metric parameters.
 
 ## Changelog
+
+### 3.1.x ###
+
+* Metrics
+    * Added / Improved metrics for more technical insights (DB, PHP, WordPress)
+* Site Health Check
+    * Added section with InfluxDB Task example
+* Some cleanup
+
+### 3.0.x ###
+
+* Use Prometheus Client PHP lib to make sure, the format is correct (https://github.com/promphp/prometheus_client_php)
+* Removed "legacy" metrics
+* Fixed warnings
+
+### 2.1 ###
+
+* Seperated host and schema (and port)
+* Added metric for writing temporary file into uploads folder
+* Disabled legacy metrics by default (to avoid warnings in the logs)
+    * Enable it, by adding `define('PROMETHEUS_INCLUDE_LEGACY_METRICS', true);` to `wp-config.php`
 
 ### 2.0 ###
 
