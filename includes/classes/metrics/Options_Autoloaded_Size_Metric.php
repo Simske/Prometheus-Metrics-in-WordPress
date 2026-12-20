@@ -13,7 +13,7 @@ class Options_Autoloaded_Size_Metric extends Abstract_Gauge_Metric
     function get_metric_value()
     {
         global $wpdb;
-        return $wpdb->get_var("SELECT ROUND(SUM(LENGTH(option_value))/ 1024) FROM $wpdb->options WHERE `autoload` = 'yes'"); // phpcs:ignore WordPress.DB
+        return $wpdb->get_var("SELECT ROUND(SUM(LENGTH(option_value))/ 1024) FROM $wpdb->options WHERE `autoload` IN (" . self::autoload_values_sql() . ")"); // phpcs:ignore WordPress.DB
     }
 
     function get_help_text(): string

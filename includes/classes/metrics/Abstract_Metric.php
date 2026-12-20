@@ -2,7 +2,7 @@
 
 namespace WP_Prometheus_Metrics\metrics;
 
-use Exception;
+use Throwable;
 use Prometheus\CollectorRegistry;
 
 abstract class Abstract_Metric
@@ -45,9 +45,19 @@ abstract class Abstract_Metric
 
         try {
             $this->internal_add_metric($registry);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             error_log($e->getMessage());
         }
+    }
+
+    /**
+     * SQL list of the `autoload` values that mean "autoloaded" (WordPress 6.6 added on/auto-on/auto besides yes)
+     */
+    protected static function autoload_values_sql(): string
+    {
+        $values = function_exists('wp_autoload_values_to_autoload') ? wp_autoload_values_to_autoload() : ['yes'];
+
+        return "'" . implode("','", array_map('esc_sql', $values)) . "'";
     }
 
     abstract function internal_add_metric($registry);
@@ -79,11 +89,11 @@ abstract class Abstract_Metric
 
     public function is_enabled($measure_all)
     {
-        if ($measure_all && filter_input(INPUT_GET, $this->namespace . '_' . $this->metric_name, FILTER_SANITIZE_STRING) !== 'no') {
+        if ($measure_all && filter_input(INPUT_GET, $this->namespace . '_' . $this->metric_name, FILTER_DEFAULT) !== 'no') {
             return $measure_all;
         }
 
-        if (filter_input(INPUT_GET, $this->namespace . '_' . $this->metric_name, FILTER_SANITIZE_STRING) === 'yes') {
+        if (filter_input(INPUT_GET, $this->namespace . '_' . $this->metric_name, FILTER_DEFAULT) === 'yes') {
             return true;
         }
 

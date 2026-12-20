@@ -14,7 +14,7 @@ class Options_Autoloaded_Count_Metric extends Abstract_Gauge_Metric
     {
         global $wpdb;
 
-        return $wpdb->get_var("SELECT count(*) FROM $wpdb->options WHERE `autoload` = 'yes'"); // phpcs:ignore WordPress.DB
+        return $wpdb->get_var("SELECT count(*) FROM $wpdb->options WHERE `autoload` IN (" . self::autoload_values_sql() . ")"); // phpcs:ignore WordPress.DB
     }
 
     function get_help_text(): string

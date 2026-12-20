@@ -14,7 +14,7 @@ class Transients_Autoloaded_Count_Metric extends Abstract_Gauge_Metric
     function get_metric_value()
     {
         global $wpdb;
-        return $wpdb->get_var("SELECT count(*) FROM $wpdb->options WHERE `autoload` = 'yes' AND `option_name` LIKE '%transient%'"); // phpcs:ignore WordPress.DB
+        return $wpdb->get_var("SELECT count(*) FROM $wpdb->options WHERE `autoload` IN (" . self::autoload_values_sql() . ") AND `option_name` LIKE '%transient%'"); // phpcs:ignore WordPress.DB
     }
 
     function get_help_text(): string

@@ -80,13 +80,13 @@ function prometheus_is_access_allowed(bool $default, WP_REST_Request $request): 
         return true;
     }
 
-    $prometheusKey = filter_input(INPUT_GET, 'prometheus', FILTER_SANITIZE_STRING);
+    $prometheusKey = filter_input(INPUT_GET, 'prometheus', FILTER_DEFAULT);
 
     if (defined('PROMETHEUS_KEY') && $prometheusKey === PROMETHEUS_KEY) {
         return true;
     }
 
-    if (in_array(md5($prometheusKey), get_option('prometheus-metrics-for-wp-keys', []))) {
+    if (in_array(md5((string)$prometheusKey), get_option('prometheus-metrics-for-wp-keys', []))) {
         return true;
     }
 
@@ -116,7 +116,7 @@ function prometheus_serve_request(bool $served, WP_HTTP_Response $result, WP_RES
         echo prometheus_empty_func(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         return true;
     }
-    $measure_all = filter_input(INPUT_GET, 'all', FILTER_SANITIZE_STRING) === 'yes';
+    $measure_all = filter_input(INPUT_GET, 'all', FILTER_DEFAULT) === 'yes';
 
     header('Content-type: ' . RenderTextFormat::MIME_TYPE);
 
