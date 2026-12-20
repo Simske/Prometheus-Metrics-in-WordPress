@@ -57,7 +57,26 @@ This plugin includes a hook to append new metrics: `prometheus_custom_metrics`
 
 See the included page at `Tools` -> `Site Health` -> `Prometheus` with specific metric parameters.
 
+### Pending updates
+
+* `wp_pending_updates_core` (0 or 1), `wp_pending_updates_plugins`, `wp_pending_updates_themes` and
+  `wp_pending_updates_translations` (core, plugin and theme translations) are read from WordPress' update
+  transients. They report `-1` if WordPress has not checked for updates yet, or the result expired
+  (for translations: if any of the three is missing).
+* `wp_update_check_timestamp_seconds{type="core|plugin|theme"}` is the Unix time of the last update check.
+  A type is left out if its result is missing. Use it to notice when the update check stops running,
+  e.g. because WP-Cron is broken.
+
 ## Changelog
+
+### 3.2.0 ###
+
+* Metrics
+    * Added `wp_pending_updates_core` and `wp_update_check_timestamp_seconds`
+    * Pending update metrics report `-1` instead of `0` (and a PHP warning) if the update status is unknown
+    * `wp_pending_updates_translations` counts core and theme translations too
+    * `wp_pending_updates_plugins` reads the update transient directly, no `wp-admin/includes/plugin.php` needed
+* Fixed PHP 8.1+ deprecations (`FILTER_SANITIZE_STRING`, `md5(null)`)
 
 ### 3.1.x ###
 

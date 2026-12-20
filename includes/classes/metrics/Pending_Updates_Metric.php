@@ -16,9 +16,14 @@ class Pending_Updates_Metric extends Abstract_Gauge_Metric
     function get_metric_value()
     {
         $status = get_site_transient('update_plugins');
+        if (!is_object($status)) {
+            return -1;
+        }
 
-        $pluginUpdates = is_countable($status->response) ? count($status->response) : 0;
-        $translationUpdates = is_countable($status->translations) ? count($status->translations) : 0;
+        $response = $status->response ?? null;
+        $translations = $status->translations ?? null;
+        $pluginUpdates = is_countable($response) ? count($response) : 0;
+        $translationUpdates = is_countable($translations) ? count($translations) : 0;
 
         return $pluginUpdates + $translationUpdates;
     }

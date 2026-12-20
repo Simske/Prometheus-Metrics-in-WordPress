@@ -7,6 +7,7 @@ use WP_Prometheus_Metrics\metrics\Database_Size_Metric;
 use WP_Prometheus_Metrics\metrics\Info_Metric;
 use WP_Prometheus_Metrics\metrics\Options_Autoloaded_Count_Metric;
 use WP_Prometheus_Metrics\metrics\Options_Autoloaded_Size_Metric;
+use WP_Prometheus_Metrics\metrics\Pending_Core_Updates_Metric;
 use WP_Prometheus_Metrics\metrics\Pending_Plugin_Updates_Metric;
 use WP_Prometheus_Metrics\metrics\Pending_Theme_Updates_Metric;
 use WP_Prometheus_Metrics\metrics\Pending_Translation_Updates_Metric;
@@ -19,6 +20,7 @@ use WP_Prometheus_Metrics\metrics\Post_Types_Count_Metric;
 use WP_Prometheus_Metrics\metrics\Posts_Without_Content_Metric;
 use WP_Prometheus_Metrics\metrics\Posts_Without_Title_Metric;
 use WP_Prometheus_Metrics\metrics\Transients_Autoloaded_Count_Metric;
+use WP_Prometheus_Metrics\metrics\Update_Check_Timestamp_Metric;
 use WP_Prometheus_Metrics\metrics\Users_Count_Metric;
 use WP_Prometheus_Metrics\metrics\Users_Sessions_Metric;
 
@@ -41,6 +43,7 @@ class Default_Metrics_Loader
             new Info_Metric();
             new Options_Autoloaded_Count_Metric();
             new Options_Autoloaded_Size_Metric();
+            new Pending_Core_Updates_Metric();
             new Pending_Plugin_Updates_Metric();
             new Pending_Theme_Updates_Metric();
             new Pending_Translation_Updates_Metric();
@@ -52,6 +55,7 @@ class Default_Metrics_Loader
             new Posts_Without_Content_Metric();
             new Posts_Without_Title_Metric();
             new Transients_Autoloaded_Count_Metric();
+            new Update_Check_Timestamp_Metric();
             new Users_Count_Metric();
             new Users_Sessions_Metric();
 
